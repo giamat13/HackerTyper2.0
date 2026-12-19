@@ -1,0 +1,10 @@
+.git
+.github
+.agent-dashboard
+.wrangler
+redirect
+wrangler.jsonc
+.assetsignore
+*.md
+LICENSE
+.gitignore

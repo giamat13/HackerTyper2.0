@@ -104,3 +104,5 @@ ehthumbs.db
 # ── Misc ────────────────────────────────────────────────────────
 .eslintignore
 .prettierignore
+
+.wrangler/

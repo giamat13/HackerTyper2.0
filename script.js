@@ -1,3 +1,16 @@
+// One-time import of data from the old github.io origin (see redirect/index.html)
+(function () {
+    try {
+        const m = location.hash.match(/migrate=([^&]+)/);
+        if (!m || !document.referrer.startsWith('https://giamat13.github.io/')) return;
+        if (!localStorage.getItem('nexus_settings') && !localStorage.getItem('nexus_window_state') && !localStorage.getItem('nexus_tutorial_seen')) {
+            const d = JSON.parse(decodeURIComponent(m[1]));
+            for (const k in d) if (k.startsWith('nexus_')) localStorage.setItem(k, d[k]);
+        }
+        history.replaceState(null, '', location.pathname + location.search);
+    } catch (e) { /* ignore */ }
+})();
+
 // ==================== CONFIGURATION ====================
 const CONFIG = {
     boot: {
